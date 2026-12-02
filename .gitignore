@@ -1,0 +1,7 @@
+# Never commit API tokens
+*.token
+token*.txt
+*.local.txt
+
+__pycache__/
+*.pyc

@@ -1,0 +1,13 @@
+[Unit]
+Description=HTTP API for a Mini-Circuits RUDAT USB attenuator
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStartPre=/bin/sh -c 'test -s /etc/rudat-api.token || (head -c 24 /dev/urandom | od -An -tx1 | tr -d " \\n" > /etc/rudat-api.token && chmod 600 /etc/rudat-api.token)'
+ExecStart=/usr/bin/python3 /opt/rudat-http-api/rudat_api.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
